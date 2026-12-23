@@ -1,0 +1,19 @@
+services:
+  api:
+    image: file-upload-service:local
+    build: .
+    ports:
+      - '127.0.0.1:${PORT:-3000}:3000'
+    volumes:
+      - files:/data
+    environment:
+      - API_TOKEN
+      - CORS_ORIGIN
+      - LOG_LEVEL
+      - RATE_LIMIT
+      - MAX_FILE_BYTES
+      - MAX_STORAGE_BYTES
+      - MAX_UPLOADS
+    stop_grace_period: 40s
+volumes:
+  files:
